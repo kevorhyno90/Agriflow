@@ -1,0 +1,6 @@
+{
+  "name": "AgriFlow Manager",
+  "description": "A comprehensive farm management suite for tracking work schedules, tasks, and resource allocation with offline support and PDF reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

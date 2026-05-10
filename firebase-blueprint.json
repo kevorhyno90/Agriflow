@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "Task": {
+      "title": "Task",
+      "description": "A specific chore or work item to be completed.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "in-progress", "completed"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "category": { "type": "string", "enum": ["crops", "livestock", "machinery", "general"] },
+        "dueDate": { "type": "string", "format": "date-time" },
+        "assignedTo": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "status", "priority", "category"]
+    },
+    "Schedule": {
+      "title": "Schedule",
+      "description": "Weekly or daily work plan/routines.",
+      "type": "object",
+      "properties": {
+        "dayOfWeek": { "type": "string" },
+        "timeOfDay": { "type": "string" },
+        "activity": { "type": "string" },
+        "location": { "type": "string" },
+        "isRecurring": { "type": "boolean" }
+      },
+      "required": ["dayOfWeek", "activity"]
+    },
+    "Reminder": {
+      "title": "Reminder",
+      "description": "Notifications for upcoming events or tasks.",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "time": { "type": "string", "format": "date-time" },
+        "isRead": { "type": "boolean" },
+        "relatedTaskId": { "type": "string" }
+      },
+      "required": ["text", "time"]
+    }
+  },
+  "firestore": {
+    "/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Collection of all farm tasks."
+    },
+    "/schedules/{scheduleId}": {
+      "schema": "Schedule",
+      "description": "Collection of recurring or one-time schedules."
+    },
+    "/reminders/{reminderId}": {
+      "schema": "Reminder",
+      "description": "Collection of user reminders."
+    }
+  }
+}
